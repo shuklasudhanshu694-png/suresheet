@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index,follow" />
+  <title>Security — SheetSure</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #fff; --fg: #0f172a; --muted: #475569; --border: #e2e8f0; --accent: #2563eb; --success: #16a34a; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0f172a; --fg: #e2e8f0; --muted: #94a3b8; --border: #1e293b; --accent: #60a5fa; --success: #22c55e; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); line-height: 1.7; }
+    main { max-width: 46rem; margin: 0 auto; padding: 4rem 1.5rem; }
+    h1 { font-size: 2rem; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+    h2 { font-size: 1.25rem; margin: 2.5rem 0 0.75rem; }
+    p, li { color: var(--fg); }
+    .muted { color: var(--muted); }
+    a { color: var(--accent); }
+    ul { padding-left: 1.25rem; }
+    .badge { display: inline-block; padding: 0.25rem 0.6rem; border: 1px solid var(--border); border-radius: 999px; font-size: 0.8rem; margin-bottom: 1rem; }
+    .check { color: var(--success); font-weight: bold; }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+    footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; }
+    code { padding: 0.15em 0.4em; border-radius: 0.25em; background: rgba(127,127,127,0.15); font-family: ui-monospace, monospace; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">SheetSure Security</span>
+    <h1>Security model</h1>
+    <p class="muted">Last updated: 2026-01-01</p>
+
+    <h2>Zero data egress</h2>
+    <p>
+      SheetSure is a static Progressive Web App. After the initial page load,
+      <strong>no network requests are made</strong>. This is enforced by
+      <code>Content-Security-Policy: connect-src 'self'</code> — the browser will block
+      any attempt to send data off-origin, even by a malicious dependency.
+    </p>
+
+    <h2>What SheetSure does <span class="check">✓</span></h2>
+    <ul>
+      <li>Parses Excel and CSV files entirely in a Web Worker inside your browser.</li>
+      <li>Rejects macro-enabled files (<code>.xlsm</code>) — macros are never executed.</li>
+      <li>Detects password-protected files and rejects them with a clear message.</li>
+      <li>Neutralizes CSV formula injection on export (per OWASP).</li>
+      <li>Warns before export when PII is detected (phone, email, Aadhaar, PAN, GSTIN).</li>
+      <li>Preserves the original file in memory only — cleared on session end.</li>
+      <li>Logs every transformation in an audit trail (Change Log sheet).</li>
+    </ul>
+
+    <h2>What SheetSure never does <span class="check">✓</span></h2>
+    <ul>
+      <li>Upload your file to any server.</li>
+      <li>Execute macros or scripts from uploaded files.</li>
+      <li>Use <code>eval</code> or <code>new Function</code> in our own code.</li>
+      <li>Send analytics, telemetry, or error reports to any server.</li>
+      <li>Load third-party scripts from CDNs at runtime.</li>
+    </ul>
+
+    <h2>Content-Security-Policy</h2>
+    <p>The following CSP is served on every request:</p>
+    <ul>
+      <li><code>default-src 'self'</code></li>
+      <li><code>script-src 'self' 'wasm-unsafe-eval'</code></li>
+      <li><code>connect-src 'self'</code> — no external connections possible</li>
+      <li><code>object-src 'none'</code>, <code>frame-src 'none'</code></li>
+      <li><code>frame-ancestors 'none'</code> — cannot be embedded</li>
+      <li><code>base-uri 'self'</code>, <code>form-action 'none'</code></li>
+    </ul>
+
+    <h2>Supply chain</h2>
+    <ul>
+      <li>All dependencies are pinned in <code>package-lock.json</code>.</li>
+      <li>No dependency is loaded from a CDN at runtime — everything is bundled.</li>
+      <li>Dependabot monitors for advisories.</li>
+      <li>CI runs typecheck, lint, unit tests, and E2E on every commit.</li>
+    </ul>
+
+    <h2>Disclosure</h2>
+    <p>
+      Report security vulnerabilities to
+      <a href="mailto:security@sheetsure.example">security@sheetsure.example</a>.
+    </p>
+
+    <hr />
+    <footer>
+      This page is intentionally static HTML with no JavaScript.
+      It works offline and with content blockers enabled.
+    </footer>
+  </main>
+</body>
+</html>

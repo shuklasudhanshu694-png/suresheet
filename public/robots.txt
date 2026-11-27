@@ -1,0 +1,17 @@
+# SheetSure is a private-first tool. Files are processed in the browser
+# and never uploaded. Crawlers are welcome on marketing pages only.
+
+User-agent: *
+Allow: /
+Allow: /privacy.html
+Allow: /security.html
+Disallow: /upload
+Disallow: /structure
+Disallow: /columns
+Disallow: /issues
+Disallow: /tools
+Disallow: /preview
+Disallow: /recipes
+Disallow: /settings
+
+Sitemap: /sitemap.xml

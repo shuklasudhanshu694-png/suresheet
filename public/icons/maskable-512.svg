@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SheetSure">
+  <defs>
+    <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#gm)"/>
+  <rect x="128" y="160" width="256" height="28" rx="14" fill="#fff" opacity="0.95"/>
+  <rect x="128" y="238" width="256" height="28" rx="14" fill="#fff" opacity="0.95"/>
+  <rect x="128" y="316" width="176" height="28" rx="14" fill="#fff" opacity="0.95"/>
+  <circle cx="368" cy="330" r="36" fill="#fff"/>
+  <circle cx="368" cy="330" r="13" fill="#2563eb"/>
+</svg>

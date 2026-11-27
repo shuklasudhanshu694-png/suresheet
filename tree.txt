@@ -1,0 +1,334 @@
+sheetsure/
+│
+├── .editorconfig                                    [W1.1]$
+├── .eslintrc.cjs                                    [W1.1]$
+├── .nvmrc                                           [W1.1]$
+├── .prettierrc                                      [W1.1]$
+├── index.html                                       [W1.1]$
+├── package.json                                     [W1.1][UPD W4]$
+├── playwright.config.ts                             [W1.1]$
+├── postcss.config.cjs                               [W1.1]$
+├── tailwind.config.ts                               [W1.1]$
+├── tsconfig.json                                    [W1.1]$
+├── tsconfig.node.json                               [W1.1]$
+├── vite.config.ts                                   [W1.1][UPD W4]$
+├── vitest.config.ts                                 [W1.1] $
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml                                   [W1.1][UPD W4]
+│
+├── docs/
+│   ├── ARCHITECTURE.md                              [W1.1][UPD W4]
+│   ├── DEPLOY.md                                    [W4]
+│   ├── PRESETS.md                                   [W3]
+│   ├── PRIVACY.md                                   [W1.1]
+│   ├── ROADMAP.md                                   [W1.1][UPD W4]
+│   ├── RULES.md                                     [W1.1][UPD W3]
+│   └── SECURITY.md                                  [W1.1]
+│
+├── public/
+│   ├── _headers                                     [W1.1][UPD W4]
+│   ├── _redirects                                   [W1.1]
+│   ├── favicon.svg                                  [W1.1]
+│   ├── manifest.webmanifest                         [W1.1]
+│   ├── privacy.html                                 [W1.1]
+│   ├── robots.txt                                   [W1.1]
+│   ├── security.html                                [W4]
+│   └── icons/
+│       ├── icon-master.svg                          [W4]
+│       ├── maskable-512.svg                         [W4]
+│       ├── icon-192.png                             [W4] (generated)
+│       ├── icon-512.png                             [W4] (generated)
+│       └── maskable-512.png                         [W4] (generated)
+│
+└── src/
+    ├── main.tsx                                     [W1.1]
+    ├── App.tsx                                      [W1.1][UPD W1.2]
+    ├── router.tsx                                   [W1.1][UPD W1.2][UPD W1.3][UPD W2][UPD W3][UPD W4]
+    ├── vite-env.d.ts                                [W1.1]
+    │
+    ├── app/
+    │   ├── config.ts                                [W1.1][UPD W4]
+    │   ├── layouts/
+    │   │   ├── AppShell.tsx                         [W1.2]
+    │   │   ├── PrivacyBanner.tsx                    [W1.2]
+    │   │   └── WizardLayout.tsx                     [W1.2]
+    │   └── providers/
+    │       ├── ErrorBoundary.tsx                    [W1.2]
+    │       ├── StoreProvider.tsx                    [W1.2]
+    │       ├── ThemeProvider.tsx                    [W1.2][UPD W4]
+    │       ├── ToastProvider.tsx                    [W1.2]
+    │       └── WorkerProvider.tsx                   [W1.2]
+    │
+    ├── core/                                        (pure TypeScript — no React)
+    │   ├── extractTable.ts                          [W2]
+    │   │
+    │   ├── types/
+    │   │   ├── audit.ts                             [W1.1]
+    │   │   ├── column.ts                            [W1.1]
+    │   │   ├── contract.ts                          [W1.1]
+    │   │   ├── index.ts                             [W1.1][UPD W2]
+    │   │   ├── issue.ts                             [W1.1]
+    │   │   ├── recipe.ts                            [W1.1]
+    │   │   ├── table.ts                             [W2]
+    │   │   ├── tool.ts                              [W1.1]
+    │   │   └── workbook.ts                          [W1.1]
+    │   │
+    │   ├── parsing/
+    │   │   ├── detectDateSystem.ts                  [W1.3]
+    │   │   ├── detectHeader.ts                      [W1.3]
+    │   │   ├── detectHidden.ts                      [W1.3]
+    │   │   ├── detectMerged.ts                      [W1.3]
+    │   │   ├── detectProtection.ts                  [W1.3]
+    │   │   ├── detectSubtotals.ts                   [W1.3]
+    │   │   ├── detectTables.ts                      [W1.3]
+    │   │   ├── readCsv.ts                           [W1.3]
+    │   │   ├── readWorkbook.ts                      [W1.3]
+    │   │   └── readXlsx.ts                          [W1.3]
+    │   │
+    │   ├── profiling/
+    │   │   ├── cardinality.ts                       [W1.3]
+    │   │   ├── inferType.ts                         [W1.3]
+    │   │   ├── profileColumn.ts                     [W1.3]
+    │   │   ├── sampleValues.ts                      [W1.3]
+    │   │   └── scanPII.ts                           [W1.3]
+    │   │
+    │   ├── roles/
+    │   │   ├── roleDictionary.en.ts                 [W1.3]
+    │   │   ├── roleDictionary.hi.ts                 [W1.3]
+    │   │   ├── roleMatcher.ts                       [W1.3]
+    │   │   ├── roleQuestions.ts                     [W1.3]
+    │   │   └── roleVocabulary.ts                    [W1.3]
+    │   │
+    │   ├── issues/
+    │   │   ├── issueResolver.ts                     [W1.3][UPD W2]
+    │   │   ├── issueTypes.ts                        [W1.3]
+    │   │   └── detectors/
+    │   │       ├── _helpers.ts                      [W2]
+    │   │       ├── dates.ts                         [W2]
+    │   │       ├── duplicates.ts                    [W2]
+    │   │       ├── index.ts                         [W1.3][UPD W2][UPD W3]
+    │   │       ├── misc.ts                          [W2]
+    │   │       ├── numbers.ts                       [W2]
+    │   │       ├── schemaDrift.ts                   [W3]
+    │   │       ├── security.ts                      [W2]
+    │   │       ├── structure.ts                     [W2]
+    │   │       └── synonyms.ts                      [W2]
+    │   │
+    │   ├── transforms/
+    │   │   ├── cleanText.ts                         [W2]
+    │   │   ├── dedupe.ts                            [W2]
+    │   │   ├── index.ts                             [W2]
+    │   │   ├── normalizeCategory.ts                 [W2]
+    │   │   ├── normalizeName.ts                     [W2]
+    │   │   ├── normalizeStatus.ts                   [W2]
+    │   │   ├── parseDate.ts                         [W2]
+    │   │   ├── parseNumber.ts                       [W2]
+    │   │   ├── pipeline.ts                          [W2]
+    │   │   ├── preserveZeros.ts                     [W2]
+    │   │   ├── splitAgeDob.ts                       [W2]
+    │   │   └── splitMultiValue.ts                   [W2]
+    │   │
+    │   ├── tools/
+    │   │   ├── cleaning/
+    │   │   │   ├── run.ts                           [W2]
+    │   │   │   ├── spec.ts                          [W2]
+    │   │   │   └── write.ts                         [W2]
+    │   │   ├── formulas/
+    │   │   │   ├── compute.ts                       [W2]
+    │   │   │   ├── guards.ts                        [W2]
+    │   │   │   ├── spec.ts                          [W2]
+    │   │   │   └── write.ts                         [W2]
+    │   │   ├── pivot/
+    │   │   │   ├── aggregate.ts                     [W2]
+    │   │   │   ├── cardinality.ts                   [W2]
+    │   │   │   ├── group.ts                         [W2]
+    │   │   │   ├── spec.ts                          [W2]
+    │   │   │   └── write.ts                         [W2]
+    │   │   ├── formatting/
+    │   │   │   ├── palette.ts                       [W3]
+    │   │   │   ├── rules.ts                         [W3]
+    │   │   │   ├── spec.ts                          [W3]
+    │   │   │   └── write.ts                         [W3]
+    │   │   ├── charts/
+    │   │   │   ├── buildData.ts                     [W3]
+    │   │   │   ├── imageExport.ts                   [W3]
+    │   │   │   ├── layout.ts                        [W3]
+    │   │   │   ├── recommend.ts                     [W3]
+    │   │   │   ├── render.ts                        [W3]
+    │   │   │   └── spec.ts                          [W3]
+    │   │   └── automation/
+    │   │       ├── fingerprint.ts                   [W3]
+    │   │       ├── preflight.ts                     [W3]
+    │   │       ├── recipe.ts                        [W3]
+    │   │       └── run.ts                           [W3]
+    │   │
+    │   ├── writing/
+    │   │   ├── buildWorkbook.ts                     [W2][UPD W3]
+    │   │   ├── csvSafe.ts                           [W2]
+    │   │   ├── styling.ts                           [W2]
+    │   │   └── sheets/
+    │   │       ├── changeLog.ts                     [W2]
+    │   │       ├── cleanedData.ts                   [W2]
+    │   │       ├── dashboard.ts                     [W3]
+    │   │       ├── issues.ts                        [W2]
+    │   │       ├── readme.ts                        [W2]
+    │   │       └── summary.ts                       [W2]
+    │   │
+    │   ├── audit/
+    │   │   ├── auditLog.ts                          [W1.3]
+    │   │   └── diff.ts                              [W1.3]
+    │   │
+    │   └── presets/
+    │       ├── attendance.ts                        [W3]
+    │       ├── custom.ts                            [W1.3]
+    │       ├── expenses.ts                          [W3]
+    │       ├── inventory.ts                         [W3]
+    │       ├── invoices.ts                          [W3]
+    │       ├── leadsCRM.ts                          [W3]
+    │       ├── library.ts                           [W3]
+    │       ├── payroll.ts                           [W1.3]
+    │       ├── presetRegistry.ts                    [W1.3][UPD W3]
+    │       ├── retailSales.ts                       [W1.3]
+    │       ├── schoolMarks.ts                       [W1.3]
+    │       └── survey.ts                            [W3]
+    │
+    ├── workers/
+    │   ├── excel.worker.ts                          [W1.3][UPD W2][UPD W3]
+    │   └── protocol.ts                              [W1.3][UPD W2][UPD W3]
+    │
+    ├── store/
+    │   ├── persistence.ts                           [W1.2]
+    │   ├── recipeStore.ts                           [W1.2][UPD W3]
+    │   ├── sessionStore.ts                          [W1.2][UPD W1.3][UPD W2]
+    │   └── uiStore.ts                               [W1.2]
+    │
+    ├── lib/
+    │   ├── errors.ts                                [W1.1]
+    │   ├── format.ts                                [W1.2]
+    │   ├── hash.ts                                  [W1.2]
+    │   ├── limits.ts                                [W1.1][UPD W4]
+    │   ├── locale.ts                                [W1.2]
+    │   ├── logger.ts                                [W1.2]
+    │   └── safety.ts                                [W1.2]
+    │
+    ├── ui/
+    │   ├── components/
+    │   │   ├── primitives/
+    │   │   │   ├── Badge.tsx                        [W1.2]
+    │   │   │   ├── Button.tsx                       [W1.2]
+    │   │   │   ├── Card.tsx                         [W1.2]
+    │   │   │   ├── Checkbox.tsx                     [W1.2]
+    │   │   │   ├── Dialog.tsx                       [W1.2]
+    │   │   │   ├── Input.tsx                        [W1.2]
+    │   │   │   ├── Progress.tsx                     [W1.2]
+    │   │   │   ├── Radio.tsx                        [W1.2]
+    │   │   │   ├── Select.tsx                       [W1.2]
+    │   │   │   ├── Table.tsx                        [W1.2]
+    │   │   │   ├── Tabs.tsx                         [W1.2]
+    │   │   │   ├── Tooltip.tsx                      [W1.2]
+    │   │   │   └── utils.ts                         [W1.2]
+    │   │   ├── layout/
+    │   │   │   ├── Footer.tsx                       [W1.2]
+    │   │   │   ├── Header.tsx                       [W1.2]
+    │   │   │   ├── Sidebar.tsx                      [W1.2]
+    │   │   │   └── StepBar.tsx                      [W1.2]
+    │   │   └── domain/
+    │   │       ├── AliasMapEditor.tsx               [W2]
+    │   │       ├── AuditDiff.tsx                    [W2]
+    │   │       ├── ChartPicker.tsx                  [W3]
+    │   │       ├── ColumnMapper.tsx                 [W1.3]
+    │   │       ├── FileSizeGuard.tsx                [W1.3]
+    │   │       ├── FormattingRuleEditor.tsx         [W3]
+    │   │       ├── FormulaGuard.tsx                 [W2]
+    │   │       ├── IssueReview.tsx                  [W2]
+    │   │       ├── PIIWarning.tsx                   [W1.3]
+    │   │       ├── PreviewTable.tsx                 [W2]
+    │   │       ├── QuestionCard.tsx                 [W1.3]
+    │   │       ├── RecipeFingerprint.tsx            [W3]
+    │   │       └── ThresholdEditor.tsx              [W3]
+    │   │
+    │   ├── features/
+    │   │   ├── columns/
+    │   │   │   ├── ColumnConfirmation.tsx           [W1.3]
+    │   │   │   └── SemanticsForm.tsx                [W1.3]
+    │   │   ├── confirmed/
+    │   │   │   └── ContractConfirmedScreen.tsx      [W1.3]
+    │   │   ├── help/
+    │   │   │   ├── HelpCenter.tsx                   [W1.3]
+    │   │   │   └── RuleExplainer.tsx                [W1.3]
+    │   │   ├── issues/
+    │   │   │   └── IssueReviewScreen.tsx            [W2]
+    │   │   ├── onboarding/
+    │   │   │   ├── PresetPicker.tsx                 [W1.3]
+    │   │   │   └── WelcomeScreen.tsx                [W1.3]
+    │   │   ├── preview/
+    │   │   │   ├── ExportScreen.tsx                 [W2]
+    │   │   │   └── PreviewScreen.tsx                [W2]
+    │   │   ├── recipes/
+    │   │   │   ├── RecipeDetail.tsx                 [W3]
+    │   │   │   ├── RecipesList.tsx                  [W3]
+    │   │   │   └── RunRecipeScreen.tsx              [W3]
+    │   │   ├── settings/
+    │   │   │   ├── Accessibility.tsx                [W4]
+    │   │   │   ├── Language.tsx                     [W4]
+    │   │   │   └── PrivacySettings.tsx              [W4]
+    │   │   ├── structure/
+    │   │   │   ├── HeaderRowPicker.tsx              [W1.3]
+    │   │   │   ├── SheetPicker.tsx                  [W1.3]
+    │   │   │   ├── StructureScreen.tsx              [W1.3]
+    │   │   │   └── TablePicker.tsx                  [W1.3]
+    │   │   ├── tools/
+    │   │   │   ├── AutomationTool.tsx               [W3]
+    │   │   │   ├── ChartsTool.tsx                   [W3]
+    │   │   │   ├── CleaningTool.tsx                 [W2]
+    │   │   │   ├── FormattingTool.tsx               [W3]
+    │   │   │   ├── FormulasTool.tsx                 [W2]
+    │   │   │   ├── PivotTool.tsx                    [W2]
+    │   │   │   └── toolsHub.tsx                     [W2][UPD W3]
+    │   │   └── upload/
+    │   │       ├── PrivacyNotice.tsx                [W1.3]
+    │   │       └── UploadScreen.tsx                 [W1.3]
+    │   │
+    │   └── styles/
+    │       ├── globals.css                          [W1.2]
+    │       ├── print.css                            [W1.2]
+    │       └── tokens.css                           [W1.2][UPD W4]
+    │
+    └── tests/
+        ├── setup.ts                                 [W1.2]
+        │
+        ├── fixtures/
+        │   └── generate.ts                          [W1.3]
+        │
+        ├── unit/
+        │   ├── automation/
+        │   │   └── fingerprint.test.ts              [W3]
+        │   ├── lib/
+        │   │   ├── errors.test.ts                   [W1.2]
+        │   │   └── limits.test.ts                   [W4]
+        │   ├── parsing/
+        │   │   └── readXlsx.test.ts                 [W1.3]
+        │   ├── profiling/
+        │   │   └── profileColumn.test.ts            [W1.3]
+        │   ├── roles/
+        │   │   └── roleMatcher.test.ts              [W1.3]
+        │   ├── tools/
+        │   │   ├── charts-recommend.test.ts         [W3]
+        │   │   ├── formatting.test.ts               [W3]
+        │   │   └── pivot.test.ts                    [W2]
+        │   └── transforms/
+        │       ├── dedupe.test.ts                   [W2]
+        │       └── parsers.test.ts                  [W2]
+        │
+        ├── perf/
+        │   └── bundle.test.ts                       [W4]
+        │
+        └── e2e/
+            ├── accessibility.spec.ts                [W4]
+            ├── privacy.spec.ts                      [W4]
+            ├── recipe-reuse.spec.ts                 [W3]
+            ├── retail-clean-export.spec.ts          [W2]
+            ├── security.spec.ts                     [W1.2]
+            └── wizard-upload.spec.ts                [W1.3]

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index,follow" />
+  <title>Privacy — SheetSure</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #fff; --fg: #0f172a; --muted: #475569; --border: #e2e8f0; --accent: #2563eb; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0f172a; --fg: #e2e8f0; --muted: #94a3b8; --border: #1e293b; --accent: #60a5fa; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); line-height: 1.7; }
+    main { max-width: 46rem; margin: 0 auto; padding: 4rem 1.5rem; }
+    h1 { font-size: 2rem; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+    h2 { font-size: 1.25rem; margin: 2.5rem 0 0.75rem; }
+    p, li { color: var(--fg); }
+    .muted { color: var(--muted); }
+    a { color: var(--accent); }
+    ul { padding-left: 1.25rem; }
+    .badge { display: inline-block; padding: 0.25rem 0.6rem; border: 1px solid var(--border); border-radius: 999px; font-size: 0.8rem; margin-bottom: 1rem; }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+    footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">SheetSure Privacy Statement</span>
+    <h1>Your files never leave your device.</h1>
+    <p class="muted">Last updated: 2026-01-01</p>
+
+    <h2>What we do</h2>
+    <p>
+      SheetSure processes your Excel and CSV files entirely inside your web browser.
+      The application does not upload your file to any server. When you open a file,
+      the browser's own memory holds it; when you close the tab, it is gone.
+    </p>
+
+    <h2>What we do NOT do</h2>
+    <ul>
+      <li>We do NOT upload, transmit, or store your files on any server.</li>
+      <li>We do NOT use AI models, external APIs, or cloud processing.</li>
+      <li>We do NOT track you, fingerprint you, or use analytics.</li>
+      <li>We do NOT sell, share, or inspect your data.</li>
+      <li>We do NOT set third-party cookies.</li>
+    </ul>
+
+    <h2>What stays on your device</h2>
+    <ul>
+      <li><strong>Session memory:</strong> Your uploaded file lives in the browser's memory only for the duration of the current session. It is cleared when you close the tab or press "Clear session."</li>
+      <li><strong>Recipes:</strong> If you choose to save a "Recipe" (a confirmed column mapping + rule configuration), it is stored in your browser's IndexedDB. Recipes contain only column names, roles, thresholds, and alias maps — never the values in your file.</li>
+      <li><strong>Preferences:</strong> Theme, language, and accessibility choices are saved in localStorage.</li>
+    </ul>
+
+    <h2>Security</h2>
+    <ul>
+      <li>Macro-enabled files (.xlsm) are rejected. SheetSure never executes macros.</li>
+      <li>Password-protected files are detected locally and rejected with a clear message.</li>
+      <li>Exported CSV values are guarded against formula injection.</li>
+      <li>Personal identifiers (phone, email, Aadhaar, PAN) trigger a warning before export.</li>
+      <li>Content Security Policy blocks any attempt to send data off-origin.</li>
+    </ul>
+
+    <h2>Your controls</h2>
+    <ul>
+      <li><strong>Clear session:</strong> Instantly discards the loaded file and all in-memory working data.</li>
+      <li><strong>Disable persistence:</strong> Turns off Recipe saving so nothing is stored between visits.</li>
+      <li><strong>Export your recipes:</strong> Download them as JSON files you control.</li>
+      <li><strong>Delete all:</strong> Wipes IndexedDB and localStorage for this site.</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>
+      For any privacy question, open an issue on our public repository or email
+      <a href="mailto:privacy@sheetsure.example">privacy@sheetsure.example</a>.
+    </p>
+
+    <hr />
+    <footer>
+      This page is intentionally static HTML with no JavaScript and no external requests.
+      It works with the browser offline, with the network disabled, and with any content blocker.
+    </footer>
+  </main>
+</body>
+</html>
